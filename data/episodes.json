@@ -87,7 +87,7 @@
   "newsletter": "",
   "blog": "https://blog.naver.com/ssanai1/224487517031",
   "youtube": "https://www.youtube.com/watch?v=QGmZtB9kdi8",
-  "thumbnail": ""
+  "thumbnail": "/assets/img/thumbs/harari.webp"
  },
  {
   "title": "AI 부려 먹기 : 클로드챗 vs. 클로드코드",
@@ -108,5 +108,16 @@
   "blog": "https://blog.naver.com/ssanai1/224492210596",
   "youtube": "https://www.youtube.com/watch?v=gCmTPDOK8mQ",
   "thumbnail": "https://cdn.maily.so/202611/1795616753385718.png"
+ },
+ {
+  "title": "클로드 코웍으로 PC 관리하기",
+  "category": "AI랑 컴퓨터 정리하기",
+  "summary": "권한만 주니 구글 드라이브 파일을 성격별로 정리해 준 실험 기록.",
+  "date": "2026-07-16",
+  "newsletter": "",
+  "blog": "",
+  "youtube": "",
+  "homepage": "/ai/claude-cowork-pc/",
+  "thumbnail": "/assets/img/thumbs/claude-cowork-pc.webp"
  }
 ]

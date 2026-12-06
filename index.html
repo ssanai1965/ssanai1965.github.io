@@ -49,10 +49,9 @@ layout: null
           </div>
           <a class="ticket" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">
             <div class="ticket-copy">
-              <div class="ticket-label">탑승권 · 매주 월 19:00 출발</div>
-              <div>익숙한 방식 → <span class="accent">AI 사피엔스</span></div>
+              <div>매주 월요일 저녁 7시, 새 이야기를 메일로 받아 보세요</div>
             </div>
-            <div class="ticket-stub">무료<br>탑승</div>
+            <div class="ticket-stub">무료 구독</div>
           </a>
         </div>
       </section>
@@ -126,8 +125,8 @@ layout: null
         <h2>바로 써 보는 도움 자료</h2>
         <p class="section-description">읽고 끝나지 않게, 직접 눌러 볼 수 있는 것들입니다.</p>
         <div class="card-row">
-          <a class="link-card" href="{{ '/word.html' | relative_url }}">
-            <span class="eyebrow">직접 만든 앱</span><strong>일본어 여행 단어장</strong><span class="card-description">공항·식당·택시에서 바로 쓰는 말</span>
+          <a class="link-card" href="{{ '/word.html' | relative_url }}" target="_blank" rel="noopener">
+            <span class="eyebrow">직접 만든 앱</span><strong>일본어 기본단어 학습앱</strong><span class="card-description">기본 단어 200개 · 예문과 발음 듣기</span>
           </a>
           <a class="link-card" href="https://coruscating-sundae-4376eb.netlify.app" target="_blank" rel="noopener">
             <span class="eyebrow">직접 만든 앱</span><strong>퍼팅 메트로놈</strong><span class="card-description">퍼팅 리듬을 잡아 주는 박자 앱</span>
@@ -148,7 +147,7 @@ layout: null
           <h2>싸나이투의 일상</h2>
           <p>AI 말고, 그냥 사는 이야기.</p>
           <ul>
-            {% for post in site.posts limit:3 %}
+            {% for post in site.categories.daily limit:3 %}
             <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
             {% endfor %}
           </ul>
@@ -211,7 +210,7 @@ layout: null
       const date = row.querySelector('time');
       const summary = row.querySelector('p');
       const links = row.querySelector('.episode-links');
-      const { thumbnail, newsletter, blog, youtube } = episode;
+      const { thumbnail, newsletter, blog, youtube, homepage } = episode;
 
       if (thumbnail) {
         image.src = thumbnail;
@@ -223,12 +222,10 @@ layout: null
       row.querySelector('h4').textContent = episode.title;
       summary.textContent = episode.summary;
       summary.hidden = !episode.summary;
-      if (newsletter && blog) {
-        links.append(episodeLink(newsletter, '뉴스레터'), episodeLink(blog, '블로그'));
-      } else if (newsletter || blog) {
-        links.append(episodeLink(newsletter || blog, '글 보기'));
-      }
-      if (youtube) links.append(episodeLink(youtube, '영상 보기'));
+      if (newsletter) links.append(episodeLink(newsletter, '뉴스레터'));
+      if (blog) links.append(episodeLink(blog, '블로그'));
+      if (youtube) links.append(episodeLink(youtube, '영상'));
+      if (homepage) links.append(episodeLink(homepage, '홈페이지 글'));
       return row;
     }
 

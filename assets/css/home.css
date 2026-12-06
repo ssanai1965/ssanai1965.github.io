@@ -109,9 +109,8 @@ h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.15; margin: 0; }
   color: var(--navy);
   font-weight: 900;
 }
-.ticket-copy { flex: 1; padding: 16px 18px; border-right: 3px dashed var(--line); }
-.ticket-label { font-size: 13px; }
-.ticket-label, .accent, .eyebrow { color: var(--accent); font-weight: 900; }
+.ticket-copy { flex: 1; padding: 16px 18px; }
+.eyebrow { color: var(--accent); font-weight: 900; }
 .ticket-stub {
   flex: 0 0 96px;
   display: grid;
