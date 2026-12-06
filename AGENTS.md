@@ -1,0 +1,11 @@
+# 홈페이지 콘텐츠 운영 규칙
+- 작업 시작 전 항상 git status와 현재 브랜치(main) 확인.
+- 콘텐츠 목록은 data/episodes.json 한 곳만 고친다. PC·휴대폰 화면 코드는 건드리지 않는다.
+- 새 글: 항목 1건 추가(title, date, category, summary, thumbnail + 있는 링크만 newsletter/blog/youtube/homepage).
+- 글이 먼저 있고 영상이 나중에 나오면: 새 항목을 만들지 말고 기존 항목에 youtube 링크만 추가.
+- 영상만 있는 콘텐츠: youtube 링크만 넣은 새 항목.
+- category는 data/topics.json에 있는 기존 9개 이름 중 하나만 쓴다. 새 이름이 꼭 필요하면 topics.json의 알맞은 주제에도 함께 추가.
+- 제목에 분류를 앞에 붙일 때는 "분류명 : 본제목" 형식(화면에서 꼬리표로 표시됨).
+- 직접 만든 앱·추천 글 목록은 assets/js/episode-data.js에서 관리.
+- 실명 비공개, 경력은 "메이저 광고회사, 프로스포츠 단체"까지만.
+- commit까지만 하고 push는 최위원이 GitHub Desktop으로 한다.
