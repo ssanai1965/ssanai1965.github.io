@@ -45,7 +45,7 @@ layout: null
       </section>
 
       <section class="pc-archive" id="episodes" aria-labelledby="pc-archive-heading">
-        <div class="pc-wrap pc-section">
+        <div class="pc-wrap pc-section pc-archive-controls">
           <div class="pc-section-heading"><h2 id="pc-archive-heading">글과 영상</h2></div>
           <form class="pc-search" id="pc-search" role="search">
             <label for="pc-query">무엇이 궁금하세요?</label>
@@ -58,10 +58,31 @@ layout: null
             <h3 id="pc-topic-heading">주제별로 찾기</h3>
             <div class="pc-topics" id="pc-topics"></div>
           </div>
-          <p class="pc-result-status" id="pc-status" role="status">글과 영상을 불러오는 중입니다.</p>
-          <ul class="pc-list pc-cards" id="pc-results"></ul>
-          <button class="pc-button pc-more" id="pc-more" type="button" aria-controls="pc-results" hidden>더 보기</button>
-          <noscript><p>글과 영상 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+        </div>
+        <div class="pc-archive-list">
+          <div class="pc-wrap">
+            <p class="pc-result-status" id="pc-status" role="status">글과 영상을 불러오는 중입니다.</p>
+            <ul class="pc-list" id="pc-results"></ul>
+            <button class="pc-button pc-more" id="pc-more" type="button" aria-controls="pc-results" hidden>더 보기</button>
+            <noscript><p>글과 영상 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+            <template id="pc-episode-row">
+              <li class="episode">
+                <div class="episode-thumbnail" aria-hidden="true">
+                  <img alt="" width="144" height="96" loading="lazy" hidden>
+                </div>
+                <div>
+                  <div class="episode-meta">
+                    <span class="episode-category" hidden></span>
+                    <time hidden></time>
+                    <span class="pc-card-recommended" hidden>처음이라면 추천</span>
+                  </div>
+                  <h3></h3>
+                  <p hidden></p>
+                  <div class="episode-links"></div>
+                </div>
+              </li>
+            </template>
+          </div>
         </div>
       </section>
 

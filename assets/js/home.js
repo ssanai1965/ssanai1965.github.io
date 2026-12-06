@@ -10,9 +10,11 @@ const query = document.querySelector('#pc-query');
 const topics = document.querySelector('#pc-topics');
 const status = document.querySelector('#pc-status');
 const results = document.querySelector('#pc-results');
+const episodeTemplate = document.querySelector('#pc-episode-row');
 const more = document.querySelector('#pc-more');
 const apps = document.querySelector('#pc-apps');
 
+const featuredCount = 3;
 const pageSize = 6;
 let initialized = false;
 let episodes = [];
@@ -37,12 +39,16 @@ function articleLink(item, url, label) {
   return link;
 }
 
-function episodeCard(item, variant) {
-  const card = element('article', '', 'pc-' + variant);
-  const copy = element('div', '', 'pc-card-copy');
+function episodePresentation(item) {
   const { title, tag } = splitEpisodeTitle(item.title);
   const topic = groups.find(group => matchesEpisode(item, group));
-  const label = tag || topic?.name;
+  return { title, label: tag || topic?.name };
+}
+
+function featureCard(item, variant) {
+  const card = element('article', '', 'pc-' + variant);
+  const copy = element('div', '', 'pc-card-copy');
+  const { title, label } = episodePresentation(item);
   const destinations = episodeDestinations(item);
   const heading = element('h3');
   const meta = element('div', '', 'pc-card-meta');
@@ -68,7 +74,7 @@ function episodeCard(item, variant) {
   if (variant !== 'brief' && destinations.length) {
     const links = element('div', '', 'pc-links');
     for (const [url, text] of destinations) links.append(articleLink(item, url, text));
-    (variant === 'lead' ? copy : card).append(links);
+    copy.append(links);
   }
   return card;
 }
@@ -78,13 +84,13 @@ function showFeature() {
     feature.replaceChildren(element('p', '아직 등록된 콘텐츠가 없습니다.'));
     return;
   }
-  feature.replaceChildren(episodeCard(episodes[0], 'lead'));
+  feature.replaceChildren(featureCard(episodes[0], 'lead'));
   if (episodes.length === 1) return;
 
   const previous = element('ul', '', 'pc-list pc-previous');
-  for (const episode of episodes.slice(1, 3)) {
+  for (const episode of episodes.slice(1, featuredCount)) {
     const row = element('li');
-    row.append(episodeCard(episode, 'brief'));
+    row.append(featureCard(episode, 'brief'));
     previous.append(row);
   }
   feature.append(previous);
@@ -102,12 +108,50 @@ function showApps() {
   }
 }
 
+function episodeRow(item) {
+  const row = episodeTemplate.content.firstElementChild.cloneNode(true);
+  const { title, label } = episodePresentation(item);
+  const image = row.querySelector('img');
+  const category = row.querySelector('.episode-category');
+  const date = row.querySelector('time');
+  const summary = row.querySelector('p');
+  const links = row.querySelector('.episode-links');
+
+  if (item.thumbnail) {
+    image.src = item.thumbnail;
+    image.hidden = false;
+  }
+  if (label) {
+    category.textContent = label;
+    category.hidden = false;
+  }
+  if (item.date) {
+    date.textContent = date.dateTime = item.date;
+    date.hidden = false;
+  }
+  if (item.summary) {
+    summary.textContent = item.summary;
+    summary.hidden = false;
+  }
+  row.querySelector('h3').textContent = title;
+  row.querySelector('.pc-card-recommended').hidden = !isRecommended(item);
+
+  for (const [url, text] of [
+    [item.newsletter, '뉴스레터'],
+    [item.blog, '블로그'],
+    [item.youtube, '영상'],
+    [item.homepage, '홈페이지 글']
+  ]) {
+    if (!url) continue;
+    const link = externalLink(url, text, 'episode-link');
+    link.setAttribute('aria-label', text + ' · ' + item.title);
+    links.append(link);
+  }
+  return row;
+}
+
 function appendPage() {
-  const rows = matches.slice(rendered, rendered + pageSize).map(item => {
-    const row = element('li');
-    row.append(episodeCard(item, 'card'));
-    return row;
-  });
+  const rows = matches.slice(rendered, rendered + pageSize).map(episodeRow);
   results.append(...rows);
   rendered += rows.length;
   more.hidden = rendered >= matches.length;
@@ -118,8 +162,14 @@ function showResults() {
   for (const button of topics.children) {
     button.setAttribute('aria-pressed', String(button.dataset.topic === (selectedTopic?.name || '')));
   }
-  matches = episodes.filter(item => matchesEpisode(item, selectedTopic, terms));
-  status.textContent = matches.length ? '글과 영상 ' + matches.length + '편' : '조건에 맞는 글과 영상이 없습니다.';
+  const showingPastStories = !selectedTopic && !terms.length;
+  if (showingPastStories) {
+    matches = episodes.slice(featuredCount);
+    status.textContent = '지난 이야기 ' + matches.length + '편';
+  } else {
+    matches = episodes.filter(item => matchesEpisode(item, selectedTopic, terms));
+    status.textContent = matches.length ? '글과 영상 ' + matches.length + '편' : '조건에 맞는 글과 영상이 없습니다.';
+  }
   results.replaceChildren();
   rendered = 0;
   appendPage();
