@@ -32,12 +32,9 @@ collections:
       - label: "카테고리"
         name: "categories"
         widget: "select"
+        default: "daily"
         options:
-          - { label: "일기", value: "diary" }
-          - { label: "취미활동", value: "hobby" }
-          - { label: "좋은 정보", value: "info" }
-          - { label: "학습", value: "study" }
-          - { label: "글쓰기", value: "writing" }
+          - { label: "일상", value: "daily" }
       - { label: "대표 이미지 (선택)", name: "image", widget: "image", required: false }
       - { label: "레이아웃", name: "layout", widget: "hidden", default: "post" }
       - { label: "본문", name: "body", widget: "markdown" }

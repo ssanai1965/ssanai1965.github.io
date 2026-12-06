@@ -22,6 +22,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav class="tabs">
+      <a href="{{ '/' | relative_url }}" class="tab">홈</a>
       {% for item in site.data.categories %}
         <a href="{{ site.baseurl }}/{{ item[0] }}/" class="tab{% if page.cat == item[0] %} is-active{% endif %}">{{ item[1] }}</a>
       {% endfor %}
