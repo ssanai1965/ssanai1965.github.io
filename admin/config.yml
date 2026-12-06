@@ -35,6 +35,8 @@ collections:
         default: "daily"
         options:
           - { label: "일상", value: "daily" }
+          - { label: "AI 글", value: "ai" }
+      - { label: "고정 주소 (비워 두면 자동)", name: "permalink", widget: "string", required: false }
       - { label: "대표 이미지 (선택)", name: "image", widget: "image", required: false }
       - { label: "레이아웃", name: "layout", widget: "hidden", default: "post" }
       - { label: "본문", name: "body", widget: "markdown" }
