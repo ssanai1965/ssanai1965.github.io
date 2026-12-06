@@ -51,6 +51,52 @@ export function splitEpisodeTitle(title) {
   return tag && heading ? { title: heading, tag } : { title, tag: '' };
 }
 
+function youtubeThumbnail(link) {
+  if (!link) return '';
+
+  let url;
+  try {
+    url = new URL(link);
+  } catch {
+    return '';
+  }
+
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+
+  const [, path, segment] = url.pathname.split('/');
+  let id;
+  if (url.hostname === 'youtu.be') {
+    id = path;
+  } else if (url.hostname === 'youtube.com' || url.hostname.endsWith('.youtube.com')) {
+    if (path === 'watch') id = url.searchParams.get('v');
+    if (path === 'shorts') id = segment;
+  }
+
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id)
+    ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'
+    : '';
+}
+
+export function setEpisodeThumbnail(image, item) {
+  const preferred = youtubeThumbnail(item.youtube);
+  const source = preferred || item.thumbnail;
+  if (!source) return false;
+
+  let fallback = preferred && preferred !== item.thumbnail ? item.thumbnail : '';
+  image.addEventListener('error', () => {
+    if (fallback) {
+      const original = fallback;
+      fallback = '';
+      image.src = original;
+    } else {
+      image.remove();
+    }
+  });
+  image.hidden = false;
+  image.src = source;
+  return true;
+}
+
 export function isRecommended(item) {
   return recommendations.has(item.newsletter);
 }

@@ -3,7 +3,7 @@ layout: null
 ---
 import {
   element, episodeDestinations, externalLink, helpApps, isRecommended, loadHomepageData,
-  matchesEpisode, searchTerms, splitEpisodeTitle
+  matchesEpisode, searchTerms, setEpisodeThumbnail, splitEpisodeTitle
 } from "./episode-data.js?v={{ site.time | date: '%s' }}";
 
 const wideScreen = window.matchMedia('(width > 640px)');
@@ -29,10 +29,9 @@ let rendered = 0;
 
 function thumbnail(item, isLead) {
   const image = element('img', '', 'pc-thumbnail');
-  image.src = item.thumbnail;
   image.alt = '';
   if (isLead) image.fetchPriority = 'high';
-  return image;
+  return setEpisodeThumbnail(image, item) ? image : null;
 }
 
 function articleLink(item, url, label) {
@@ -72,7 +71,8 @@ function featureCard(item, variant) {
   }
   if (variant === 'lead' && item.summary) copy.append(element('p', item.summary));
 
-  if (item.thumbnail) card.append(thumbnail(item, variant === 'lead'));
+  const image = thumbnail(item, variant === 'lead');
+  if (image) card.append(image);
   card.append(copy);
   if (variant !== 'brief' && destinations.length) {
     const links = element('div', '', 'pc-links');
@@ -120,10 +120,7 @@ function episodeRow(item) {
   const summary = row.querySelector('p');
   const links = row.querySelector('.episode-links');
 
-  if (item.thumbnail) {
-    image.src = item.thumbnail;
-    image.hidden = false;
-  }
+  setEpisodeThumbnail(image, item);
   if (label) {
     category.textContent = label;
     category.hidden = false;

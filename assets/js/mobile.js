@@ -3,7 +3,7 @@ layout: null
 ---
 import {
   element, episodeDestinations, externalLink, helpApps, isRecommended, loadHomepageData,
-  matchesEpisode, searchTerms, splitEpisodeTitle
+  matchesEpisode, searchTerms, setEpisodeThumbnail, splitEpisodeTitle
 } from "./episode-data.js?v={{ site.time | date: '%s' }}";
 
 (() => {
@@ -26,15 +26,12 @@ import {
 
   function card(item, isLatest = false) {
     const row = element(isLatest ? 'article' : 'li', '', 'mobile-card');
-    if (item.thumbnail) {
-      const thumbnail = element('img');
-      thumbnail.src = item.thumbnail;
-      thumbnail.alt = '';
-      thumbnail.width = 82;
-      thumbnail.height = 66;
-      thumbnail.loading = isLatest ? 'eager' : 'lazy';
-      row.append(thumbnail);
-    }
+    const thumbnail = element('img');
+    thumbnail.alt = '';
+    thumbnail.width = 82;
+    thumbnail.height = 66;
+    thumbnail.loading = isLatest ? 'eager' : 'lazy';
+    if (setEpisodeThumbnail(thumbnail, item)) row.append(thumbnail);
 
     const details = element('div', '', 'mobile-card-text');
     if (item.date) {
