@@ -5,11 +5,12 @@ layout: null
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>{{ site.title | escape }}</title>
   <meta name="description" content="{{ site.description | escape }}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@500;700;900&amp;display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/mobile.css' | relative_url }}">
 </head>
 <body>
   <div class="site-header-wrap">
@@ -294,5 +295,106 @@ layout: null
         renderEpisodes();
       });
   </script>
+  <div class="mobile-site" data-episodes="{{ '/data/episodes.json' | relative_url }}" data-word-app="{{ '/word.html' | relative_url }}">
+    <header class="mobile-masthead">
+      <span class="brand-mark" aria-hidden="true">SENIOR<br>AI TOUR</span>
+      <span>시니어 AI 유람기</span>
+    </header>
+
+    <main>
+      <section data-mobile-panel="home" aria-labelledby="mobile-home-heading">
+        <div class="mobile-hero">
+          <h1 id="mobile-home-heading" tabindex="-1">생활 속 AI,<br>직접 써 본 것만<br>올립니다.</h1>
+          <div class="mobile-intro">
+            <p><strong>싸나이투가 씁니다.</strong><br>골프장 예약부터 일본어 공부까지. AI에 맡겨 본 경험을 글과 영상으로 나눕니다.</p>
+            <img src="{{ '/assets/img/character-front.webp' | relative_url }}" width="683" height="900" alt="싸나이투 캐릭터">
+          </div>
+        </div>
+
+        <div class="mobile-content mobile-home-content">
+          <a class="mobile-button mobile-primary" href="#browse">글과 영상 둘러보기 <span aria-hidden="true">→</span></a>
+          <div class="mobile-subscribe">
+            <a class="mobile-button" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">무료 뉴스레터 구독</a>
+            <p>매주 월요일 저녁 7시</p>
+          </div>
+          <section aria-labelledby="mobile-latest-heading">
+            <h2 id="mobile-latest-heading">최신 콘텐츠</h2>
+            <div id="mobile-latest" aria-live="polite"><p>최신 콘텐츠를 불러오는 중입니다.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="mobile-content mobile-page" data-mobile-panel="browse" aria-labelledby="mobile-browse-heading" hidden>
+        <h1 id="mobile-browse-heading" tabindex="-1">글과 영상</h1>
+        <form class="mobile-search" id="mobile-search" role="search">
+          <label for="mobile-query">무엇이 궁금하세요?</label>
+          <div>
+            <input id="mobile-query" type="search" placeholder="예를 들어 골프장 예약">
+            <button class="mobile-button mobile-primary" type="submit">찾기</button>
+          </div>
+        </form>
+        <div class="mobile-topic-group" role="group" aria-labelledby="mobile-topic-heading">
+          <h2 id="mobile-topic-heading">주제별로 찾기</h2>
+          <div id="mobile-topics" class="mobile-topics"></div>
+        </div>
+        <p id="mobile-status" class="mobile-result-status" role="status">글과 영상을 불러오는 중입니다.</p>
+        <ul id="mobile-results" class="mobile-list"></ul>
+      </section>
+
+      <section class="mobile-content mobile-page mobile-about" data-mobile-panel="me" aria-labelledby="mobile-me-heading" hidden>
+        <div class="mobile-profile">
+          <img src="{{ '/assets/img/character-lookback.webp' | relative_url }}" width="523" height="900" alt="뒤돌아보는 싸나이투 캐릭터" loading="lazy">
+          <h1 id="mobile-me-heading" tabindex="-1">안녕하세요,<br>싸나이투입니다</h1>
+        </div>
+        <p>메이저 광고회사와 프로스포츠 단체에서 일하다 은퇴했습니다. 코딩은 모릅니다. 대신 AI에게 일을 시켜 보고, 된 것과 안 된 것을 그대로 적습니다.</p>
+        <blockquote>“익숙한 방식에서 한 걸음 비켜서서, 세상 가장 앞단에서 벌어지는 일을 호기심 어린 눈으로 들여다봅시다.”</blockquote>
+
+        <section>
+          <h2>채널 안내</h2>
+          <ul class="mobile-list mobile-channels">
+            <li><a href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">뉴스레터 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://blog.naver.com/ssanai1" target="_blank" rel="noopener">네이버 블로그 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.youtube.com/@senior-ai-tour" target="_blank" rel="noopener">유튜브 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://www.instagram.com/senior.ai.tour/" target="_blank" rel="noopener">인스타그램 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://clip.naver.com/@ssanai1" target="_blank" rel="noopener">네이버 클립 <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+
+        <section class="mobile-request">
+          <h2>보고 싶은 콘텐츠가 있나요?</h2>
+          <p>궁금한 것을 보내 주시면 직접 해 보고 다음 이야기로 쓰겠습니다.</p>
+          <a class="mobile-button mobile-primary" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">콘텐츠 요청하기</a>
+        </section>
+
+        <section>
+          <h2>싸나이투의 일상</h2>
+          <p>AI 말고, 그냥 사는 이야기.</p>
+          <ul class="mobile-list mobile-daily">
+            {% for post in site.categories.daily limit:3 %}
+            <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+          <a class="mobile-button" href="{{ '/daily/' | relative_url }}">전체 보기</a>
+        </section>
+      </section>
+    </main>
+
+    <nav class="mobile-tabbar" aria-label="주 메뉴">
+      <a href="#home" aria-current="page">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        홈
+      </a>
+      <a href="#browse">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-6a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h6z"/></svg>
+        글과 영상
+      </a>
+      <a href="#me">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg>
+        싸나이투
+      </a>
+    </nav>
+    <noscript><p class="mobile-content">탭을 전환하고 글 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+  </div>
+  <script src="{{ '/assets/js/mobile.js' | relative_url }}" defer></script>
 </body>
 </html>
