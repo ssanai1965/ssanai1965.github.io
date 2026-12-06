@@ -1,8 +1,6 @@
 .mobile-site { display: none; }
 
 @media (max-width: 640px) {
-  body > :is(.site-header-wrap, .intro, main, .site-footer) { display: none; }
-
   html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   .mobile-site {
     --mobile-gutter: max(20px, env(safe-area-inset-left));
