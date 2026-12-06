@@ -22,7 +22,9 @@ export const helpApps = [
 let homepageData;
 
 async function loadJson(path) {
-  const response = await fetch(new URL(path, import.meta.url));
+  const url = new URL(path, import.meta.url);
+  url.search = new URL(import.meta.url).search;
+  const response = await fetch(url);
   if (!response.ok) throw new Error(response.status);
   return response.json();
 }

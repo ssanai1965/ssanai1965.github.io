@@ -1,7 +1,10 @@
+---
+layout: null
+---
 import {
   element, episodeDestinations, externalLink, helpApps, isRecommended, loadHomepageData,
   matchesEpisode, searchTerms, splitEpisodeTitle
-} from './episode-data.js';
+} from "./episode-data.js?v={{ site.time | date: '%s' }}";
 
 (() => {
   const site = document.querySelector('.mobile-site');
