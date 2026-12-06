@@ -30,7 +30,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 h1, h2 { font: 700 38px/1.65 "IBM Plex Sans KR", sans-serif; margin: 0 0 6px; }
 strong { font-weight: 900; }
 .wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
-.intro { background: var(--navy); color: #fff; }
+.intro, .site-header-wrap { background: var(--navy); color: #fff; }
 .site-header, .site-header nav, .brand, .needs, .card-row, .channels,
 .signup .wrap, .site-footer {
   display: flex;
@@ -49,6 +49,7 @@ strong { font-weight: 900; }
   transform: rotate(-6deg);
 }
 .site-header nav { gap: 24px; font-weight: 700; }
+.nav-short { display: none; }
 .site-header nav a:hover { color: #ffb27d; }
 .site-header nav .subscribe:hover { color: #fff; text-decoration: underline; }
 .subscribe { background: var(--orange); padding: 8px 18px; border-radius: 8px; font-weight: 900; }
@@ -143,6 +144,7 @@ h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.15; margin: 0; }
 #help .link-card { flex-basis: 308px; }
 #help strong { font-size: 21px; }
 .card-description, .topic-card span, .section-description, .daily p { color: var(--slate); font-weight: 700; }
+.desc-short { display: none; }
 #topics, #help { padding: 48px 0 32px; }
 .section-description { margin: 0 0 22px; }
 .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
@@ -216,11 +218,6 @@ h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.15; margin: 0; }
 .signup .action { min-height: 58px; padding-inline: 32px; font-size: 19px; }
 .site-footer { padding-block: 24px 40px; justify-content: space-between; gap: 12px; font-weight: 700; }
 
-@media (max-width: 640px) {
-  #episode-list:not(.is-expanded) > :nth-child(n + 6) { display: none; }
-  #episode-more:not([hidden]) { display: inline-block; }
-}
-
 @media (max-width: 600px) {
   .wrap { padding-inline: 20px; }
   .site-header nav { gap: 12px 16px; }
@@ -231,4 +228,48 @@ h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.15; margin: 0; }
   .search-controls button { padding-inline: 20px; }
   .ticket-stub { flex-basis: 72px; }
   .episode { flex-direction: column; gap: 8px; }
+}
+
+@media (max-width: 640px) {
+  .site-header-wrap { position: sticky; top: 0; z-index: 10; }
+  .site-header { display: block; padding: 0; }
+  .site-header .brand { display: none; }
+  .site-header nav { flex-wrap: nowrap; gap: 8px; padding: 6px; }
+  .site-header nav a {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
+  .needs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+  }
+  .needs button { min-height: 44px; }
+  .needs button:last-child { grid-column: 1 / -1; }
+  #who, #topics, #help, #talk, #episodes { scroll-margin-top: 80px; }
+  .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .topic-card { min-height: 44px; padding: 12px; }
+  .desc-long { display: none; }
+  .desc-short { display: block; }
+  #start .card-row, #help .card-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 6px;
+    padding: 6px;
+  }
+  #start .link-card, #help .link-card { flex: 0 0 82%; scroll-snap-align: start; }
+  .character-front { display: none; }
+  .portrait { flex-basis: 100px; height: 100px; }
+  .episode-header button, #episode-more { min-height: 44px; }
+  #episode-list:not(.is-expanded) > :nth-child(n + 4) { display: none; }
+  #episode-more:not([hidden]) { display: inline-block; }
 }

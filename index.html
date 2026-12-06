@@ -12,19 +12,23 @@ layout: null
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
 </head>
 <body>
-  <div class="intro">
+  <div class="site-header-wrap">
     <div class="wrap">
       <header class="site-header">
         <div class="brand"><span class="brand-mark">SENIOR<br>AI TOUR</span>시니어 AI 유람기</div>
         <nav>
-          <a href="#who">만든 사람</a>
-          <a href="#topics">주제별 찾기</a>
-          <a href="#help">도움 자료</a>
-          <a href="#talk">콘텐츠 요청</a>
+          <a href="#who"><span class="nav-long">만든 사람</span><span class="nav-short">소개</span></a>
+          <a href="#topics"><span class="nav-long">주제별 찾기</span><span class="nav-short">주제</span></a>
+          <a href="#help"><span class="nav-long">도움 자료</span><span class="nav-short">도움</span></a>
+          <a href="#talk"><span class="nav-long">콘텐츠 요청</span><span class="nav-short">요청</span></a>
           <a class="subscribe" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">구독</a>
         </nav>
       </header>
+    </div>
+  </div>
 
+  <div class="intro">
+    <div class="wrap">
       <section class="hero">
         <div class="hero-copy">
           <p class="career">메이저 광고회사와 프로스포츠 단체에서 일했던 은퇴 임원, 싸나이투가 씁니다</p>
@@ -91,15 +95,15 @@ layout: null
         <h2>주제별로 찾기</h2>
         <p class="section-description">같은 주제의 글과 영상을 한곳에 모았습니다.</p>
         <div class="topic-grid">
-          <button class="topic-card" type="button" data-topic="AI 처음 시작하기"><strong>AI 처음 시작하기</strong><span>어디서부터 시작할지</span></button>
-          <button class="topic-card" type="button" data-topic="AI랑 공부하기"><strong>AI랑 공부하기</strong><span>일본어 공부, 직접 만든 앱</span></button>
-          <button class="topic-card" type="button" data-topic="AI랑 여행·골프 예약하기"><strong>AI랑 여행·골프 예약하기</strong><span>외국 골프장 예약까지</span></button>
-          <button class="topic-card" type="button" data-topic="AI 유료구독 한다면?"><strong>AI 유료구독 한다면?</strong><span>클로드·챗GPT·제미나이 비교</span></button>
-          <button class="topic-card" type="button" data-topic="AI 부려 먹기"><strong>AI 부려 먹기</strong><span>여러 AI에게 일 나눠 맡기기</span></button>
-          <button class="topic-card" type="button" data-topic="AI랑 세상 읽기"><strong>AI랑 세상 읽기</strong><span>보고서·뉴스 쉽게 풀기</span></button>
-          <button class="topic-card" type="button" data-topic="AI랑 생활도구 만들기"><strong>AI랑 생활도구 만들기</strong><span>생활에 쓰는 앱, 직접 만들기</span></button>
-          <button class="topic-card" type="button" data-topic="AI랑 영상 만들기"><strong>AI랑 영상 만들기</strong><span>AI로 영상 찍고 편집하기</span></button>
-          <button class="topic-card" type="button" data-topic="AI랑 컴퓨터 정리하기"><strong>AI랑 컴퓨터 정리하기</strong><span>파일·사진 정리를 AI에게</span></button>
+          <button class="topic-card" type="button" data-topic="AI 처음 시작하기"><strong>AI 처음 시작하기</strong><span class="desc-long">어디서부터 시작할지</span><span class="desc-short">첫걸음 안내</span></button>
+          <button class="topic-card" type="button" data-topic="AI랑 공부하기"><strong>AI랑 공부하기</strong><span class="desc-long">일본어 공부, 직접 만든 앱</span><span class="desc-short">일본어·학습앱</span></button>
+          <button class="topic-card" type="button" data-topic="AI랑 여행·골프 예약하기"><strong>AI랑 여행·골프 예약하기</strong><span class="desc-long">외국 골프장 예약까지</span><span class="desc-short">골프장 예약</span></button>
+          <button class="topic-card" type="button" data-topic="AI 유료구독 한다면?"><strong>AI 유료구독 한다면?</strong><span class="desc-long">클로드·챗GPT·제미나이 비교</span><span class="desc-short">3사 비교</span></button>
+          <button class="topic-card" type="button" data-topic="AI 부려 먹기"><strong>AI 부려 먹기</strong><span class="desc-long">여러 AI에게 일 나눠 맡기기</span><span class="desc-short">일 나눠 맡기기</span></button>
+          <button class="topic-card" type="button" data-topic="AI랑 세상 읽기"><strong>AI랑 세상 읽기</strong><span class="desc-long">보고서·뉴스 쉽게 풀기</span><span class="desc-short">뉴스 쉽게 읽기</span></button>
+          <button class="topic-card" type="button" data-topic="AI랑 생활도구 만들기"><strong>AI랑 생활도구 만들기</strong><span class="desc-long">생활에 쓰는 앱, 직접 만들기</span><span class="desc-short">생활앱 만들기</span></button>
+          <button class="topic-card" type="button" data-topic="AI랑 영상 만들기"><strong>AI랑 영상 만들기</strong><span class="desc-long">AI로 영상 찍고 편집하기</span><span class="desc-short">촬영·편집</span></button>
+          <button class="topic-card" type="button" data-topic="AI랑 컴퓨터 정리하기"><strong>AI랑 컴퓨터 정리하기</strong><span class="desc-long">파일·사진 정리를 AI에게</span><span class="desc-short">파일·사진 정리</span></button>
         </div>
         <div class="channels">
           <span>채널로 보기:</span>
@@ -244,7 +248,7 @@ layout: null
       });
       list.replaceChildren(...results.map(episodeRow));
       list.classList.remove('is-expanded');
-      more.hidden = results.length <= 5;
+      more.hidden = results.length <= 3;
       status.textContent = results.length ? `글과 영상 ${results.length}편` : '조건에 맞는 글과 영상이 없습니다.';
     }
 
@@ -271,7 +275,7 @@ layout: null
     more.addEventListener('click', () => {
       list.classList.add('is-expanded');
       more.hidden = true;
-      const firstRevealed = list.children[5];
+      const firstRevealed = list.children[3];
       firstRevealed.tabIndex = -1;
       firstRevealed.focus();
     });
