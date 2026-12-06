@@ -132,7 +132,7 @@
   .mobile-list { list-style: none; margin: 0; padding: 0; }
   .mobile-card {
     display: grid;
-    grid-template-columns: 82px minmax(0, 1fr);
+    grid-template-columns: 80px minmax(0, 1fr);
     align-items: start;
     gap: 9px 12px;
     padding: 13px;
@@ -142,8 +142,9 @@
   }
   .mobile-card + .mobile-card { margin-top: 9px; }
   .mobile-card img {
-    width: 82px;
-    height: 66px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
     border-radius: 6px;
     background: var(--pale-blue);
     object-fit: cover;

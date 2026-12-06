@@ -28,8 +28,8 @@ import {
     const row = element(isLatest ? 'article' : 'li', '', 'mobile-card');
     const thumbnail = element('img');
     thumbnail.alt = '';
-    thumbnail.width = 82;
-    thumbnail.height = 66;
+    thumbnail.width = 80;
+    thumbnail.height = 45;
     thumbnail.loading = isLatest ? 'eager' : 'lazy';
     if (setEpisodeThumbnail(thumbnail, item)) row.append(thumbnail);
 
