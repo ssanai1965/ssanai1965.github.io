@@ -73,7 +73,7 @@ function youtubeThumbnail(link) {
   }
 
   return id && /^[A-Za-z0-9_-]{11}$/.test(id)
-    ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'
+    ? 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'
     : '';
 }
 
