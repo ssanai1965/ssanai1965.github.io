@@ -251,3 +251,5 @@
     stroke-linejoin: round;
   }
 }
+
+.mobile-site h1[tabindex="-1"]:focus { outline: none; }
