@@ -545,9 +545,10 @@ ul {
 }
 
 .feature-lead .card-media {
-  height: 100%;
-  min-height: 230px;
-  aspect-ratio: auto;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  align-self: center;
 }
 
 .feature-lead-body {
