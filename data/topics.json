@@ -1,35 +1,44 @@
 [
   {
-    "name": "AI 시작하기",
-    "criterion": "AI를 처음 쓰거나 어떤 AI·서비스를 고를지",
+    "name": "AI랑 놀기",
+    "criterion": "여행·골프 예약 등 취미 이야기",
     "categories": [
-      "AI 처음 시작하기",
-      "AI 유료구독 한다면?"
+      "AI랑 여행·골프 예약하기",
+      "AI랑 놀기"
     ]
   },
   {
-    "name": "AI와 즐기는 일상",
-    "criterion": "공부·여행·골프·취미에 AI를 써 본 이야기",
+    "name": "AI랑 공부하기",
+    "criterion": "일본어 공부 등 학습 이야기",
     "categories": [
-      "AI랑 공부하기",
-      "AI랑 여행·골프 예약하기"
+      "AI랑 공부하기"
     ]
   },
   {
-    "name": "AI에게 일 맡기기",
-    "criterion": "AI에게 작업을 시키거나 도구·앱·영상을 만든 이야기",
+    "name": "AI랑 일하기",
+    "criterion": "AI 부려 먹기, 컴퓨터 정리, 생활도구 만들기, 영상 만들기",
     "categories": [
       "AI 부려 먹기",
+      "AI랑 컴퓨터 정리하기",
       "AI랑 생활도구 만들기",
       "AI랑 영상 만들기",
-      "AI랑 컴퓨터 정리하기"
+      "AI랑 일하기"
     ]
   },
   {
-    "name": "AI로 세상 읽기",
+    "name": "AI랑 세상읽기",
     "criterion": "뉴스·보고서·책을 AI와 읽고 든 생각",
     "categories": [
-      "AI랑 세상 읽기"
+      "AI랑 세상 읽기",
+      "AI랑 세상읽기"
+    ]
+  },
+  {
+    "name": "싸나이투의 일상 얘기",
+    "criterion": "AI 말고 그냥 사는 이야기",
+    "categories": [
+      "싸나이투의 일상 얘기",
+      "daily"
     ]
   }
 ]

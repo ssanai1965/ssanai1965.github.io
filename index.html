@@ -8,243 +8,314 @@ layout: null
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>{{ site.title | escape }}</title>
   <meta name="description" content="{{ site.description | escape }}">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@500;700;900&amp;display=swap">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ site.title | escape }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:url" content="https://ssanai1965.github.io/">
+  <meta property="og:image" content="https://ssanai1965.github.io/assets/img/character-front.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ site.title | escape }}">
+  <meta name="twitter:description" content="{{ site.description | escape }}">
+  <meta name="twitter:image" content="https://ssanai1965.github.io/assets/img/character-front.webp">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="stylesheet" href="{{ '/assets/css/mobile.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body>
-  <div class="desktop-site">
-    <div class="pc-masthead">
-      <header class="pc-wrap pc-header">
-        <a class="pc-brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">SENIOR<br>AI TOUR</span>시니어 AI 유람기</a>
-        <nav aria-label="주 메뉴">
-          <a href="#latest">이번 이야기</a>
-          <a href="#episodes">글과 영상</a>
-          <a href="#help">직접 만든 앱</a>
-          <a href="#who">싸나이투</a>
-          <a class="pc-subscribe" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">구독</a>
-        </nav>
-      </header>
+<body data-active-tab="home">
+  <!-- Sticky Unified Header -->
+  <header class="site-header" id="top">
+    <div class="site-wrap header-inner">
+      <a class="brand" href="#home" data-go-tab="home">
+        <span class="brand-mark" aria-hidden="true">SENIOR<br>AI TOUR</span>
+        <span class="brand-name">시니어 AI 유람기</span>
+      </a>
+
+      <nav class="top-nav" aria-label="주 메뉴">
+        <a href="#contents">콘텐츠</a>
+        <a href="#apps">직접 만든 앱</a>
+        <a href="#channels">채널·구독</a>
+        <a href="#about">싸나이투</a>
+      </nav>
+
+      <button class="btn btn-navy header-cta" type="button" data-open-modal="sub-modal">채널 구독</button>
     </div>
+  </header>
 
-    <div class="pc-intro">
-      <div class="pc-wrap pc-intro-line">
-        <h1>생활 속 AI, 직접 써 본 것만 올립니다.</h1>
-        <img src="{{ '/assets/img/character-front.webp' | relative_url }}" width="683" height="900" alt="싸나이투 캐릭터">
-        <a class="pc-ticket" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">
-          <span class="pc-ticket-copy">매주 월요일 저녁 7시, 새 이야기를 메일로 받아 보세요</span>
-          <span class="pc-ticket-stub">무료 구독</span>
-        </a>
-      </div>
-    </div>
-
-    <main>
-      <section class="pc-wrap pc-section" id="latest" aria-labelledby="pc-latest-heading">
-        <div class="pc-section-heading"><h2 id="pc-latest-heading">이번 이야기</h2></div>
-        <div class="pc-feature" id="pc-feature" aria-live="polite"><p>최신 이야기를 불러오는 중입니다.</p></div>
-      </section>
-
-      <section class="pc-archive" id="episodes" aria-labelledby="pc-archive-heading">
-        <div class="pc-wrap pc-section pc-archive-controls">
-          <div class="pc-section-heading"><h2 id="pc-archive-heading">글과 영상</h2></div>
-          <form class="pc-search" id="pc-search" role="search">
-            <label for="pc-query">무엇이 궁금하세요?</label>
-            <div class="pc-search-controls">
-              <input id="pc-query" type="search" placeholder="예를 들어 골프장 예약">
-              <button class="pc-button pc-primary" type="submit">찾기</button>
+  <main class="site-main">
+    <!-- ==================== PANEL 1: HOME (Hero + 길잡이 띠 + 이번 이야기) ==================== -->
+    <div class="panel-group" data-panel="home" id="home">
+      <section class="hero-band" aria-labelledby="hero-heading">
+        <div class="site-wrap hero-grid">
+          <div class="hero-copy">
+            <p class="hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>매주 월요일 저녁 7시</p>
+            <h1 id="hero-heading">생활 속 AI,<br>직접 써 본 것만 올립니다.</h1>
+            <p class="hero-lead">
+              메이저 광고회사 임원으로 퇴임하고, 프로스포츠 단체에서도 임원으로 일했던
+              <strong>싸나이투가 씁니다.</strong> 골프장 예약부터 일본어 공부까지. AI에 맡겨 본 경험을 글과 영상으로 나눕니다.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-accent" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">무료 뉴스레터 구독</a>
+              <a class="btn btn-outline" href="#channels" data-go-tab="channels">채널 안내</a>
             </div>
-          </form>
-          <div class="pc-filters" id="topics" role="group" aria-labelledby="pc-topic-heading">
-            <h3 id="pc-topic-heading">주제별로 찾기</h3>
-            <div class="pc-topics" id="pc-topics"></div>
-          </div>
-        </div>
-        <div class="pc-archive-list">
-          <div class="pc-wrap">
-            <p class="pc-result-status" id="pc-status" role="status">글과 영상을 불러오는 중입니다.</p>
-            <ul class="pc-list" id="pc-results"></ul>
-            <button class="pc-button pc-more" id="pc-more" type="button" aria-controls="pc-results" hidden>더 보기</button>
-            <noscript><p>글과 영상 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
-            <template id="pc-episode-row">
-              <li class="episode">
-                <div class="episode-thumbnail" aria-hidden="true">
-                  <img alt="" width="192" height="108" loading="lazy" hidden>
-                </div>
-                <div>
-                  <div class="episode-meta">
-                    <span class="episode-category" hidden></span>
-                    <time hidden></time>
-                    <span class="pc-card-recommended" hidden>처음이라면 추천</span>
-                  </div>
-                  <h3></h3>
-                  <p hidden></p>
-                  <div class="episode-links"></div>
-                </div>
-              </li>
-            </template>
-          </div>
-        </div>
-      </section>
-
-      <section class="pc-wrap pc-section" id="help" aria-labelledby="pc-apps-heading">
-        <div class="pc-section-heading"><h2 id="pc-apps-heading">직접 만든 앱</h2></div>
-        <ul class="pc-list pc-apps" id="pc-apps"></ul>
-      </section>
-
-      <section class="pc-about" id="who" aria-labelledby="pc-about-heading">
-        <div class="pc-wrap pc-section">
-          <div class="pc-section-heading"><h2 id="pc-about-heading">싸나이투</h2></div>
-          <div class="pc-profile">
-            <img src="{{ '/assets/img/character-lookback.webp' | relative_url }}" width="523" height="900" alt="뒤돌아보는 싸나이투 캐릭터" loading="lazy">
-            <div>
-              <h3>안녕하세요, 싸나이투입니다</h3>
-              <p>메이저 광고회사와 프로스포츠 단체에서 일하다 은퇴했습니다. AI에게 일을 시켜 보고, 된 것과 안 된 것을 그대로 적습니다.</p>
-              <blockquote>“익숙한 방식에서 한 걸음 비켜서서, 세상 가장 앞단에서 벌어지는 일을 호기심 어린 눈으로 들여다봅시다.”</blockquote>
+            <div class="hero-quick-channels" aria-label="채널 안내">
+              <span class="quick-label">채널 안내</span>
+              <a href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">뉴스레터</a>
+              <a href="https://blog.naver.com/ssanai1" target="_blank" rel="noopener">네이버 블로그</a>
+              <a href="https://www.youtube.com/@senior-ai-tour" target="_blank" rel="noopener">유튜브</a>
+              <a href="https://www.instagram.com/senior.ai.tour/" target="_blank" rel="noopener">인스타그램</a>
+              <a href="https://clip.naver.com/@ssanai1" target="_blank" rel="noopener">네이버 클립</a>
             </div>
           </div>
 
-          <section class="pc-channels" aria-labelledby="pc-channels-heading">
-            <h3 id="pc-channels-heading">채널 안내</h3>
-            <ul class="pc-list">
-              <li><a href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">뉴스레터</a></li>
-              <li><a href="https://blog.naver.com/ssanai1" target="_blank" rel="noopener">네이버 블로그</a></li>
-              <li><a href="https://www.youtube.com/@senior-ai-tour" target="_blank" rel="noopener">유튜브</a></li>
-              <li><a href="https://www.instagram.com/senior.ai.tour/" target="_blank" rel="noopener">인스타그램</a></li>
-              <li><a href="https://clip.naver.com/@ssanai1" target="_blank" rel="noopener">네이버 클립</a></li>
-            </ul>
-          </section>
-
-          <div class="pc-about-columns" id="talk">
-            <section class="pc-request">
-              <h3>보고 싶은 콘텐츠가 있나요?</h3>
-              <p>궁금한 것을 보내 주시면 직접 해 보고 다음 이야기로 쓰겠습니다.</p>
-              <a class="pc-button pc-primary" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">콘텐츠 요청하기</a>
-            </section>
-            <section class="pc-daily">
-              <h3>싸나이투의 일상</h3>
-              <ul class="pc-list">
-                {% for post in site.categories.daily limit:3 %}
-                <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
-                {% endfor %}
-              </ul>
-              <a class="pc-daily-more" href="{{ '/daily/' | relative_url }}">전체 보기 <span aria-hidden="true">→</span></a>
-            </section>
-          </div>
-        </div>
-      </section>
-
-      <section class="pc-signup">
-        <div class="pc-wrap pc-signup-line">
-          <h2>매주 월요일 저녁 7시, 메일로 받아 보세요</h2>
-          <a class="pc-button pc-primary" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">뉴스레터 구독하기</a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="pc-wrap pc-footer"><strong>시니어 AI 유람기</strong><span>© 2026 싸나이투</span></footer>
-  </div>
-
-  <div class="mobile-site">
-    <header class="mobile-masthead">
-      <span class="brand-mark" aria-hidden="true">SENIOR<br>AI TOUR</span>
-      <span>시니어 AI 유람기</span>
-    </header>
-
-    <main>
-      <section data-mobile-panel="home" aria-labelledby="mobile-home-heading">
-        <div class="mobile-hero">
-          <h1 id="mobile-home-heading" tabindex="-1">생활 속 AI,<br>직접 써 본 것만<br>올립니다.</h1>
-          <div class="mobile-intro">
-            <p><strong>싸나이투가 씁니다.</strong><br>골프장 예약부터 일본어 공부까지. AI에 맡겨 본 경험을 글과 영상으로 나눕니다.</p>
+          <div class="hero-character-card">
             <img src="{{ '/assets/img/character-front.webp' | relative_url }}" width="683" height="900" alt="싸나이투 캐릭터">
           </div>
         </div>
 
-        <div class="mobile-content mobile-home-content">
-          <a class="mobile-button mobile-primary" href="#browse">글과 영상 둘러보기 <span aria-hidden="true">→</span></a>
-          <div class="mobile-subscribe">
-            <a class="mobile-button" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">무료 뉴스레터 구독</a>
-            <p>매주 월요일 저녁 7시</p>
+        <!-- ★ 첫 화면 고정 길잡이 띠: 처음 오셨다면 이것부터 -->
+        <div class="site-wrap starter-wrap">
+          <div class="starter-band" aria-labelledby="starter-heading">
+            <div class="starter-head">
+              <h2 id="starter-heading">처음 오셨다면 이것부터</h2>
+            </div>
+            <div class="starter-grid" id="starter-guides" aria-live="polite"></div>
           </div>
-          <section aria-labelledby="mobile-latest-heading">
-            <h2 id="mobile-latest-heading">최신 콘텐츠</h2>
-            <div id="mobile-latest" aria-live="polite"><p>최신 콘텐츠를 불러오는 중입니다.</p></div>
-          </section>
         </div>
       </section>
 
-      <section class="mobile-content mobile-page" data-mobile-panel="browse" aria-labelledby="mobile-browse-heading" hidden>
-        <h1 id="mobile-browse-heading" tabindex="-1">글과 영상</h1>
-        <form class="mobile-search" id="mobile-search" role="search">
-          <label for="mobile-query">무엇이 궁금하세요?</label>
-          <div>
-            <input id="mobile-query" type="search" placeholder="예를 들어 골프장 예약">
-            <button class="mobile-button mobile-primary" type="submit">찾기</button>
+      <!-- 이번 이야기 -->
+      <section class="section-band section-white featured-section" id="latest" aria-labelledby="latest-heading">
+        <div class="site-wrap">
+          <div class="section-header">
+            <h2 id="latest-heading">이번 이야기</h2>
+            <a class="section-more-link" href="#contents" data-go-tab="contents">전체 보기 →</a>
           </div>
-        </form>
-        <div class="mobile-topic-group" role="group" aria-labelledby="mobile-topic-heading">
-          <h2 id="mobile-topic-heading">주제별로 찾기</h2>
-          <div id="mobile-topics" class="mobile-topics"></div>
+          <div id="featured-stories" class="featured-stories" aria-live="polite">
+            <p class="loading-msg">최신 이야기를 불러오는 중입니다.</p>
+          </div>
         </div>
-        <p id="mobile-status" class="mobile-result-status" role="status">글과 영상을 불러오는 중입니다.</p>
-        <ul id="mobile-results" class="mobile-list"></ul>
       </section>
 
-      <section class="mobile-content mobile-page mobile-about" data-mobile-panel="me" aria-labelledby="mobile-me-heading" hidden>
-        <div class="mobile-profile">
+      <!-- 모바일 홈 전용: 주제별로 찾기 -->
+      <section class="mobile-topic-shortcuts" aria-labelledby="mobile-shortcuts-heading">
+        <div class="site-wrap">
+          <h2 id="mobile-shortcuts-heading" class="shortcuts-title">주제별로 찾기</h2>
+          <div class="shortcuts-grid" id="mobile-shortcuts"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PANEL 2: CONTENTS (글과 영상 + 5개 대분류 + 컴팩트 검색) ==================== -->
+    <section class="section-band section-white panel-group" data-panel="contents" id="contents" aria-labelledby="contents-heading">
+      <div class="site-wrap">
+        <div class="contents-top">
+          <h2 id="contents-heading">글과 영상</h2>
+
+          <form class="compact-search" id="site-search" role="search">
+            <label class="sr-only" for="site-query">무엇이 궁금하세요?</label>
+            <input id="site-query" type="search" placeholder="예를 들어 골프장 예약" autocomplete="off">
+            <button class="btn btn-navy search-submit" type="submit">찾기</button>
+          </form>
+        </div>
+
+        <div class="topic-pills" id="topic-pills" role="tablist" aria-label="주제별로 찾기"></div>
+
+        <div class="results-bar">
+          <p class="result-status" id="result-status" role="status">글과 영상을 불러오는 중입니다.</p>
+          <button class="clear-filter-btn" id="clear-filter" type="button" hidden>전체 보기</button>
+        </div>
+
+        <ul class="episode-grid" id="episode-list"></ul>
+
+        <div class="empty-state" id="empty-state" hidden>
           <img src="{{ '/assets/img/character-lookback.webp' | relative_url }}" width="523" height="900" alt="뒤돌아보는 싸나이투 캐릭터" loading="lazy">
-          <h1 id="mobile-me-heading" tabindex="-1">안녕하세요,<br>싸나이투입니다</h1>
+          <p class="empty-title">조건에 맞는 글과 영상이 없습니다.</p>
+          <button class="btn btn-outline" id="empty-reset" type="button">전체 보기</button>
         </div>
-        <p>메이저 광고회사와 프로스포츠 단체에서 일하다 은퇴했습니다. 코딩은 모릅니다. 대신 AI에게 일을 시켜 보고, 된 것과 안 된 것을 그대로 적습니다.</p>
-        <blockquote>“익숙한 방식에서 한 걸음 비켜서서, 세상 가장 앞단에서 벌어지는 일을 호기심 어린 눈으로 들여다봅시다.”</blockquote>
+        <noscript><p class="loading-msg">글과 영상 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+      </div>
+    </section>
 
-        <section>
-          <h2>채널 안내</h2>
-          <ul class="mobile-list mobile-channels">
-            <li><a href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">뉴스레터 <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://blog.naver.com/ssanai1" target="_blank" rel="noopener">네이버 블로그 <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://www.youtube.com/@senior-ai-tour" target="_blank" rel="noopener">유튜브 <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://www.instagram.com/senior.ai.tour/" target="_blank" rel="noopener">인스타그램 <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://clip.naver.com/@ssanai1" target="_blank" rel="noopener">네이버 클립 <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </section>
+    <!-- ==================== PANEL 3: APPS (직접 만든 앱) ==================== -->
+    <section class="section-band section-cream panel-group" data-panel="apps" id="apps" aria-labelledby="apps-heading">
+      <div class="site-wrap">
+        <div class="section-header">
+          <h2 id="apps-heading">직접 만든 앱</h2>
+        </div>
+        <ul class="apps-grid" id="apps-list"></ul>
+      </div>
+    </section>
 
-        <section class="mobile-request">
-          <h2>보고 싶은 콘텐츠가 있나요?</h2>
-          <p>궁금한 것을 보내 주시면 직접 해 보고 다음 이야기로 쓰겠습니다.</p>
-          <a class="mobile-button mobile-primary" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">콘텐츠 요청하기</a>
-        </section>
+    <!-- ==================== PANEL 4: CHANNELS & ABOUT (채널·구독 + 싸나이투 + 콘텐츠 요청) ==================== -->
+    <div class="panel-group" data-panel="channels">
+      <!-- 채널·구독 허브 -->
+      <section class="section-band section-navy" id="channels" aria-labelledby="channels-heading">
+        <div class="site-wrap">
+          <div class="section-header section-header-dark">
+            <h2 id="channels-heading">매주 월요일 저녁 7시, 메일로 받아 보세요</h2>
+          </div>
 
-        <section>
-          <h2>싸나이투의 일상</h2>
-          <p>AI 말고, 그냥 사는 이야기.</p>
-          <ul class="mobile-list mobile-daily">
-            {% for post in site.categories.daily limit:3 %}
-            <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
-            {% endfor %}
-          </ul>
-          <a class="mobile-button" href="{{ '/daily/' | relative_url }}">전체 보기</a>
-        </section>
+          <div class="channels-grid-five">
+            <article class="channel-card channel-card-primary">
+              <h3>뉴스레터</h3>
+              <a class="btn btn-accent btn-full" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">뉴스레터 구독하기 ↗</a>
+            </article>
+
+            <article class="channel-card">
+              <h3>유튜브</h3>
+              <a class="btn btn-white btn-full" href="https://www.youtube.com/@senior-ai-tour" target="_blank" rel="noopener">유튜브 ↗</a>
+            </article>
+
+            <article class="channel-card">
+              <h3>네이버 블로그</h3>
+              <a class="btn btn-ghost-dark btn-full" href="https://blog.naver.com/ssanai1" target="_blank" rel="noopener">네이버 블로그 ↗</a>
+            </article>
+
+            <article class="channel-card">
+              <h3>인스타그램</h3>
+              <a class="btn btn-ghost-dark btn-full" href="https://www.instagram.com/senior.ai.tour/" target="_blank" rel="noopener">인스타그램 ↗</a>
+            </article>
+
+            <article class="channel-card">
+              <h3>네이버 클립</h3>
+              <a class="btn btn-ghost-dark btn-full" href="https://clip.naver.com/@ssanai1" target="_blank" rel="noopener">네이버 클립 ↗</a>
+            </article>
+          </div>
+        </div>
       </section>
-    </main>
 
-    <nav class="mobile-tabbar" aria-label="주 메뉴">
-      <a href="#home" aria-current="page">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-        홈
-      </a>
-      <a href="#browse">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-6a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h6z"/></svg>
-        글과 영상
-      </a>
-      <a href="#me">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg>
-        싸나이투
-      </a>
-    </nav>
-    <noscript><p class="mobile-content">탭을 전환하고 글 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+      <!-- 싸나이투 소개 + 보고 싶은 콘텐츠가 있나요? + 일상 링크 -->
+      <section class="section-band section-white" id="about" aria-labelledby="about-heading">
+        <div class="site-wrap">
+          <div class="about-grid">
+            <article class="profile-card">
+              <div class="profile-head">
+                <img src="{{ '/assets/img/character-lookback.webp' | relative_url }}" width="523" height="900" alt="뒤돌아보는 싸나이투 캐릭터" loading="lazy">
+                <h2 id="about-heading">안녕하세요, 싸나이투입니다</h2>
+              </div>
+              <p class="profile-bio">
+                메이저 광고회사 임원으로 퇴임하고, 프로스포츠 단체에서도 임원으로 일했던 싸나이투입니다.
+                코딩은 모릅니다. 대신 AI에게 일을 시켜 보고, 된 것과 안 된 것을 그대로 적습니다.
+              </p>
+              <blockquote class="profile-quote">
+                “익숙한 방식에서 한 걸음 비켜서서, 세상 가장 앞단에서 벌어지는 일을 호기심 어린 눈으로 들여다봅시다.”
+              </blockquote>
+            </article>
+
+            <div class="about-side-stack">
+              <section class="request-card" id="request" aria-labelledby="request-heading">
+                <h3 id="request-heading">보고 싶은 콘텐츠가 있나요?</h3>
+                <p>궁금한 것을 보내 주시면 직접 해 보고 다음 이야기로 쓰겠습니다.</p>
+                <a class="btn btn-navy" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">콘텐츠 요청하기</a>
+              </section>
+
+              <section class="daily-card" aria-labelledby="daily-card-heading">
+                <div class="daily-card-head">
+                  <h3 id="daily-card-heading">싸나이투의 일상 얘기</h3>
+                  <a class="daily-more-link" href="{{ '/daily/' | relative_url }}">전체 보기 →</a>
+                </div>
+                <p class="daily-desc">AI 말고, 그냥 사는 이야기.</p>
+                <ul class="daily-list">
+                  {% for post in site.categories.daily limit:3 %}
+                  <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-wrap footer-inner">
+      <strong>시니어 AI 유람기</strong>
+      <span>© 2026 싸나이투</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Fixed Bottom 4-Tab Bar (≤ 640px) -->
+  <nav class="mobile-tabbar" aria-label="주 메뉴">
+    <button type="button" class="tab-btn" data-tab="home" aria-current="page">
+      <span class="tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      </span>
+      <span class="tab-label">홈</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="contents">
+      <span class="tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <span class="tab-label">콘텐츠</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="apps">
+      <span class="tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
+      <span class="tab-label">앱</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="channels">
+      <span class="tab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+      </span>
+      <span class="tab-label">채널·소개</span>
+    </button>
+  </nav>
+
+  <!-- Multi-Channel Subscribe Modal -->
+  <div class="modal-backdrop" id="sub-modal" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <p class="modal-brand">시니어 AI 유람기</p>
+          <h2 id="sub-modal-title">채널 안내</h2>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="닫기">✕</button>
+      </div>
+
+      <div class="modal-channels">
+        <a class="modal-channel-item modal-channel-highlight" href="https://maily.so/senior.ai.tour" target="_blank" rel="noopener">
+          <div>
+            <strong>뉴스레터</strong>
+            <span>매주 월요일 저녁 7시</span>
+          </div>
+          <span class="modal-cta-pill">무료 구독</span>
+        </a>
+        <a class="modal-channel-item" href="https://www.youtube.com/@senior-ai-tour" target="_blank" rel="noopener">
+          <strong>유튜브</strong>
+          <span class="modal-arrow">↗</span>
+        </a>
+        <a class="modal-channel-item" href="https://blog.naver.com/ssanai1" target="_blank" rel="noopener">
+          <strong>네이버 블로그</strong>
+          <span class="modal-arrow">↗</span>
+        </a>
+        <a class="modal-channel-item" href="https://www.instagram.com/senior.ai.tour/" target="_blank" rel="noopener">
+          <strong>인스타그램</strong>
+          <span class="modal-arrow">↗</span>
+        </a>
+        <a class="modal-channel-item" href="https://clip.naver.com/@ssanai1" target="_blank" rel="noopener">
+          <strong>네이버 클립</strong>
+          <span class="modal-arrow">↗</span>
+        </a>
+      </div>
+    </div>
   </div>
+
+  <!-- Jekyll Daily Posts Data Bridge -->
+  <script id="daily-posts-data" type="application/json">[
+    {% for post in site.categories.daily %}
+    {
+      "title": {{ post.title | jsonify }},
+      "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+      "url": {{ post.url | relative_url | jsonify }},
+      "summary": {{ post.excerpt | strip_html | strip_newlines | truncate: 80 | jsonify }},
+      "image": {{ post.image | default: "" | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]</script>
+
   <script type="module" src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-  <script type="module" src="{{ '/assets/js/mobile.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

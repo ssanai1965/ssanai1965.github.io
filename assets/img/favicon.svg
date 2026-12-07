@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="시니어 AI 유람기">
+  <rect width="64" height="64" rx="14" fill="#14213D"/>
+  <rect x="7" y="7" width="50" height="50" rx="9" fill="none" stroke="#D95B16" stroke-width="3.5" transform="rotate(-4 32 32)"/>
+  <text x="32" y="39" text-anchor="middle" fill="#FFFFFF" font-family="Pretendard, -apple-system, BlinkMacSystemFont, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.5">AI</text>
+  <circle cx="48" cy="17" r="3.5" fill="#FFB27D"/>
+</svg>
